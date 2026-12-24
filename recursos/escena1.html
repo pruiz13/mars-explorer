@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MARS EXPLORER · Base de Jezero en realidad aumentada</title>
+    <script src="lib/aframe-1.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        background: transparent;
+      }
+
+      #etiqueta {
+        position: fixed;
+        bottom: 1rem;
+        left: 5%;
+        right: 5%;
+        z-index: 10;
+        background: #111317ed;
+        color: #fff;
+        padding: 12px 16px;
+        font: 1rem/1.4 Arial, sans-serif;
+        border-left: 4px solid #ff8956;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+
+    <a-scene mindar-image="imageTargetSrc: tracking/targets.mind"
+      color-space="sRGB" xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"
+        cursor="fuse: false; rayOrigin: mouse" raycaster="near: 0.01; far: 10000; objects: .interactivo"></a-camera>
+      <a-entity light="type: ambient; intensity: 1.15; color: #fff3e9"></a-entity>
+      <a-entity light="type: directional; intensity: 1.9; color: #fffbf6" position="-1 -2 4"></a-entity>
+      <a-entity mindar-image-target="targetIndex: 0">
+        <!-- La anchura del marcador equivale a 1000 unidades del modelo. -->
+        <a-entity id="base" scale="0.001 0.001 0.001"></a-entity>
+      </a-entity>
+    </a-scene>
+
+    <div hidden id="etiqueta" role="status"></div>
+
+    <script src="base.js"></script>
+    <script src="escena.js"></script>
+  </body>
+</html>

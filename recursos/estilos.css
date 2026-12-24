@@ -1,0 +1,619 @@
+/* Estilos generales y navegación con teclado */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --tinta: #111317;
+  --papel: #faf5eb;
+  --acento: #ff8956;
+  --linea: #414044;
+}
+
+html, body {
+  height: auto;
+  overflow: visible;
+}
+
+body {
+  margin: 0;
+  background: var(--tinta);
+  color: var(--papel);
+  font: 1.04rem/1.65 "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, h3, p, figure, ol {
+  margin: 0;
+}
+
+p, li {
+  color: #d2d1ce;
+  max-width: 70ch;
+}
+
+p+p, li+li {
+  margin-top: .85rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+button, summary {
+  cursor: pointer;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #ffca83;
+  outline-offset: 5px;
+}
+
+.saltar {
+  position: absolute;
+  top: -8rem;
+  background: #111;
+  padding: 12px;
+  z-index: 5;
+}
+
+.saltar:focus {
+  top: 0;
+}
+
+/* Cabecera y navegación */
+
+.ancho {
+  width: min(87%, 1150px);
+  margin: auto;
+}
+
+.barra, .marca, nav, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.barra {
+  min-height: 78px;
+  gap: 12px;
+}
+
+.marca, nav a, .boton, .enlace {
+  text-decoration: none;
+}
+
+.marca {
+  gap: .65rem;
+  font: bold .94rem Arial, sans-serif;
+  letter-spacing: .13em;
+}
+
+nav {
+  gap: clamp(16px, 3vw, 54px);
+  font-size: .94rem;
+}
+
+nav a:hover, summary:hover, .enlace, details a {
+  color: var(--acento);
+}
+
+/* Portada */
+
+.portada {
+  background: linear-gradient(90deg, rgba(17, 14, 13, .91), rgba(17, 14, 13, .57) 38%, transparent 78%),
+    linear-gradient(transparent 65%, #110f0dc9),
+    url("imagenes/marcador.jpg") center 48%/cover;
+}
+
+.portada .ancho {
+  position: relative;
+  padding: clamp(60px, 8vw, 130px) 0;
+}
+
+.codigo, .foto, figcaption {
+  font: 600 .81rem/1.45 "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.codigo {
+  color: var(--acento);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.codigo:before {
+  content: "";
+  width: 31px;
+  height: 2px;
+  background: currentColor;
+}
+
+.portada .codigo {
+  color: #ffb68a;
+}
+
+h1, h2, h3 {
+  font-family: Arial, sans-serif;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+h1 {
+  font-size: clamp(3rem, 8.5vw, 7.8rem);
+  line-height: .89;
+  margin: 25px 0;
+}
+
+.entrada {
+  font-size: clamp(1.05rem, 1.5vw, 1.27rem);
+  max-width: 44ch;
+  color: white;
+  text-wrap: pretty;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 14px 23px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--acento);
+  color: #1b100b;
+  font-weight: 650;
+  margin-top: 25px;
+  line-height: 1.4;
+}
+
+.boton:hover {
+  background: #ffb48b;
+}
+
+.accesos {
+  display: flex;
+  align-items: center;
+  gap: 14px 26px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.accesos .boton {
+  margin-top: 0;
+}
+
+.directo {
+  font-weight: 600;
+  text-shadow: 0 1px 5px #111;
+  color: white;
+  text-underline-offset: 6px;
+}
+
+.directo:hover {
+  color: #ffb48b;
+}
+
+#modelo {
+  scroll-margin-top: 16px;
+}
+
+.foto {
+  position: absolute;
+  right: 0;
+  bottom: 25px;
+  color: #fff4ea;
+  font-size: .73rem;
+}
+
+/* Secciones y columnas */
+
+section {
+  padding-block: clamp(54px, 7vw, 100px);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4.7vw, 4.2rem);
+  margin: 18px 0 36px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+
+.columnas, .puestos {
+  display: grid;
+}
+
+.columnas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5vw;
+}
+
+.enlace {
+  display: inline-block;
+  margin-top: 24px;
+  font-weight: 600;
+}
+
+.enlace:hover {
+  text-decoration: underline;
+}
+
+/* La expedición y la maqueta 3D */
+
+#expedicion {
+  background: #1b1d21;
+}
+
+.intro {
+  font-size: 1.14rem;
+  margin-bottom: 32px;
+}
+
+.laboratorio {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  align-items: center;
+  background: #101319;
+  border: 1px solid #49484b;
+  margin: 0 0 52px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mesa {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 52%, #48342d 0%, transparent 69%),
+    radial-gradient(#39373a 1px, transparent 1px) center/20px 20px;
+}
+
+#maqueta a-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#maqueta, #maqueta canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+#maqueta:active, #maqueta canvas:active {
+  cursor: grabbing;
+}
+
+#aviso3d {
+  position: absolute;
+  inset: 30% 10% auto;
+  text-align: center;
+}
+
+#maqueta {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100/73;
+  outline-offset: -4px;
+}
+
+/* Controles de la maqueta */
+
+.giro, .selector {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.giro {
+  position: relative;
+  justify-content: center;
+  margin: -3% 0 20px;
+}
+
+.laboratorio button {
+  border: 1px solid #625d5b;
+  color: var(--papel);
+  background: #191c22;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: .95rem;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.giro button[aria-label] {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.laboratorio button:hover, .laboratorio button[aria-pressed=true] {
+  border-color: var(--acento);
+  color: var(--acento);
+  background: #30221f;
+}
+
+.lectura {
+  padding: clamp(18px, 2.4vw, 36px);
+  font-size: 1rem;
+}
+
+.selector {
+  margin: 20px 0 28px;
+}
+
+#funcionPieza {
+  min-height: 8.25em;
+}
+
+.jornada {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+/* Maqueta en una columna */
+
+@media (max-width: 950px) {
+  .laboratorio {
+    grid-template-columns: 1fr;
+  }
+
+  .mesa {
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+  }
+
+  #funcionPieza {
+    min-height: 0;
+  }
+
+  .selector {
+    margin: 16px 0 22px;
+  }
+
+  .laboratorio button {
+    padding: 6px 9px;
+  }
+
+  .giro {
+    margin: 0 0 12px;
+  }
+}
+
+/* Fichas y reto de la misión */
+
+.puestos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+article {
+  border: 1px solid #515359;
+  padding: clamp(17px, 2.1vw, 30px);
+  position: relative;
+  border-radius: 5px;
+}
+
+article svg {
+  width: 100%;
+  height: 145px;
+  stroke: #e5ddcf;
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  margin-bottom: 20px;
+  background: radial-gradient(ellipse, #383534, transparent 70%);
+}
+
+.luz {
+  stroke: var(--acento);
+}
+
+.puestos button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+}
+
+.puestos button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+article:has(button:hover), article.activo {
+  border-color: var(--acento);
+}
+
+.activo h3 {
+  color: var(--acento);
+}
+
+.activo button:before {
+  content: "✓ ";
+  font-size: 1rem;
+}
+
+#reto:not(:empty), #estado:not(:empty) {
+  border-left: 3px solid var(--acento);
+  padding-left: 18px;
+  margin-top: 30px;
+  color: var(--papel);
+}
+
+/* Marcador y visor de realidad aumentada */
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 13px;
+  font-size: .74rem;
+  letter-spacing: .05em;
+}
+
+ol {
+  padding-left: 1.4em;
+}
+
+ol li {
+  padding-left: 8px;
+}
+
+li::marker {
+  font-weight: bold;
+  color: var(--acento);
+}
+
+.nota {
+  margin-top: 20px;
+  font-size: .95rem;
+  color: #c0beb9;
+}
+
+iframe {
+  width: 100%;
+  height: clamp(360px, 70vh, 760px);
+  border: 0;
+  background: #080808;
+  margin-top: 18px;
+}
+
+/* Información del proyecto y pie de página */
+
+.memoria, details, footer {
+  border-top: 1px solid var(--linea);
+}
+
+.memoria h2 {
+  font-size: 2.1rem;
+  margin-top: 0;
+}
+
+summary {
+  padding: 18px 0;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+details[open] {
+  padding-bottom: 22px;
+}
+
+details p, details li {
+  max-width: 82ch;
+}
+
+footer {
+  padding: 26px 0;
+  font-size: .9rem;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Adaptación a pantallas estrechas */
+
+@media (max-width: 850px) {
+  .barra {
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .puestos, .columnas {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  article svg {
+    height: 128px;
+  }
+
+  article #reto:not(:empty) {
+    font-size: .96rem;
+    margin-top: 18px;
+  }
+
+  .portada {
+    background-position: 40% center;
+  }
+
+  .portada .ancho {
+    padding: 75px 0 96px;
+  }
+
+  .entrada {
+    max-width: 34ch;
+  }
+}
+
+@media (max-width: 600px) {
+  .ancho {
+    width: 89%;
+  }
+
+  nav {
+    font-size: .83rem;
+    gap: 9px;
+    text-align: center;
+    line-height: 1.28;
+  }
+
+  nav a {
+    flex: 1;
+    padding: 6px 0;
+  }
+
+  h1 {
+    font-size: 15vw;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 8.8vw, 3rem);
+  }
+
+  .portada {
+    background-image: linear-gradient(0deg, #100e0ded, rgba(25, 16, 12, .53) 73%, #17120e08), url("imagenes/marcador.jpg");
+    background-position: 38% center;
+  }
+
+  .portada .ancho {
+    padding: 130px 0 85px;
+  }
+
+  .foto {
+    font-size: .64rem;
+    letter-spacing: .05em;
+    left: 0;
+  }
+
+  .portada .codigo {
+    color: #fff;
+  }
+
+  .entrada {
+    text-shadow: 0 1px 5px #111;
+  }
+}
+
+/* Desplazamiento suave si el usuario permite el movimiento */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MARS EXPLORER · Una base en Jezero</title>
+    <meta name="description" content="Recorre el cráter Jezero y coloca una base marciana sobre una fotografía de Perseverance mediante realidad aumentada.">
+    <script src="recursos/lib/aframe-1.6.0.min.js"></script>
+    <link rel="stylesheet" href="recursos/estilos.css">
+    <script defer src="recursos/base.js"></script>
+    <script defer src="recursos/maqueta.js"></script>
+    <script defer src="recursos/expedicion.js"></script>
+  </head>
+  <body id="inicio">
+
+    <a class="saltar" href="#marte">Saltar al contenido</a>
+
+    <header>
+      <div class="ancho barra">
+        <a class="marca" href="#inicio" aria-label="Mars Explorer, inicio">
+          <svg viewBox="0 0 56 40" width="49" aria-hidden="true">
+            <circle cx="28" cy="20" r="18" fill="#ff7945"/>
+            <path d="M1 34 50 4 22 29Z" fill="#111317"/>
+            <path d="m2 35 47-24-20 15Z" fill="white"/>
+          </svg>
+          MARS EXPLORER
+        </a>
+        <nav aria-label="Recorrido">
+          <a href="#marte">Descubre Marte</a>
+          <a href="#expedicion">La expedición</a>
+          <a href="#experiencia">Experiencia inmersiva</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="portada">
+        <div class="ancho">
+          <p class="codigo">Cráter Jezero &nbsp; / &nbsp; Marte</p>
+          <h1>MARS<br>EXPLORER</h1>
+          <p class="entrada">¿Qué necesitarías para vivir y explorar en Marte? Descubre la base y colócala sobre tu mesa con realidad aumentada.</p>
+          <div class="accesos">
+            <a class="boton" href="#marte">Iniciar recorrido <span aria-hidden="true">↓</span></a>
+            <a class="directo" href="#modelo">Explorar la maqueta 3D</a>
+          </div>
+          <div class="foto">Santa Cruz &nbsp; / &nbsp; Perseverance · Sol 68</div>
+        </div>
+      </div>
+
+      <section id="marte" class="ancho">
+        <p class="codigo">01 &nbsp; / &nbsp; El planeta</p>
+        <h2>Descubre Marte</h2>
+        <div class="columnas">
+          <div>
+            <h3>Una colina a 2,5 km</h3>
+            <p>La cumbre de la portada se llama Santa Cruz. Cuando el rover Perseverance tomó la fotografía, el 29 de
+              abril de 2021, estaba a unos dos kilómetros y medio de ella. Fíjate en las rocas del primer plano. ¿Qué
+              camino elegirías para llegar hasta la cima?</p>
+            <p>En el cráter Jezero, Perseverance estudia el terreno y recoge muestras de roca y suelo. En nuestra
+              expedición imaginaremos qué haría falta para acompañarlo.</p>
+          </div>
+          <div>
+            <h3>Un día parecido al nuestro</h3>
+            <p>Un día solar en Marte, llamado <em>sol</em>, dura unos 40 minutos más que en la Tierra. El año, en
+              cambio, dura 687 días terrestres. Las estaciones se alargan y cambia la cantidad de luz disponible para
+              cargar las baterías.</p>
+            <p>El polvo rico en óxidos de hierro da al paisaje su color rojizo. La atmósfera es muy tenue y está
+              compuesta sobre todo por dióxido de carbono. Para salir del hábitat, la tripulación necesitaría un traje
+              presurizado.</p>
+          </div>
+        </div>
+        <a class="enlace" href="#expedicion">Ver cómo se organiza la base ↓</a>
+      </section>
+
+      <section id="expedicion">
+        <div class="ancho">
+          <p class="codigo">02 &nbsp; / &nbsp; Base de exploración</p>
+          <h2>La expedición</h2>
+          <p class="intro">Imagina que pasas un día en Jezero. ¿Cómo saldrías a recoger muestras y qué necesitarías para volver con suficiente energía?</p>
+
+          <div class="laboratorio" id="modelo">
+            <div class="mesa">
+              <!-- Vista sin cámara. El giro y la inclinación actúan sobre ejes distintos. -->
+              <div id="maqueta" tabindex="0" role="group"
+                aria-label="Maqueta de Jezero. Usa las flechas para girar e Inicio para restablecer la vista."
+                aria-describedby="ayuda3d">
+                <a-scene embedded xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false"
+                  renderer="alpha: true; antialias: true" loading-screen="enabled: false">
+                  <a-camera id="camara" position="0 0 4.5" fov="12" look-controls="enabled: false" wasd-controls="enabled: false"
+                    cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .interactivo"></a-camera>
+                  <a-entity light="type: ambient; color: #fff3e9; intensity: 0.39"></a-entity>
+                  <a-entity light="type: directional; color: #fffbf6; intensity: 0.69" position="-2 4 3"></a-entity>
+                  <a-entity id="inclinacion" rotation="-53 0 0">
+                    <a-entity id="giro" rotation="0 0 -25"
+                      animation="property: scale; from: 0.96 0.96 0.96; to: 1 1 1; dur: 400; easing: easeOutQuad">
+                      <a-entity id="base" position="0 0 -0.076" scale="0.001 0.001 0.001"></a-entity>
+                    </a-entity>
+                  </a-entity>
+                </a-scene>
+                <p hidden id="aviso3d" role="status">No se ha podido abrir el visor 3D. Puedes consultar las fichas de la expedición.</p>
+              </div>
+
+              <div class="giro">
+                <button type="button" id="izquierda" aria-label="Girar a la izquierda">↶</button>
+                <button type="button" id="reiniciar">Vista inicial</button>
+                <button type="button" id="derecha" aria-label="Girar a la derecha">↷</button>
+              </div>
+            </div>
+
+            <div class="lectura">
+              <p class="codigo">Maqueta 3D</p>
+              <p id="ayuda3d">Arrastra la base para girarla e inclinarla. Toca una pieza o elige su nombre.</p>
+              <div class="selector" role="group" aria-label="Explorar la maqueta">
+                <button type="button" data-ver="habitat">Módulo</button>
+                <button type="button" data-ver="rover">Rover</button>
+                <button type="button" data-ver="energia">Paneles</button>
+              </div>
+              <div aria-live="polite" aria-atomic="true">
+                <h3 id="nombrePieza"></h3>
+                <p id="funcionPieza"></p>
+              </div>
+              <a class="enlace" href="#experiencia">Ver la base en mi entorno ↓</a>
+            </div>
+          </div>
+
+          <h3 class="jornada">Un día de misión</h3>
+          <p class="intro">Elige una ficha para descubrir qué haría la tripulación ante un imprevisto.</p>
+          <div class="puestos">
+            <article id="habitat">
+              <svg viewBox="0 0 260 140" aria-hidden="true">
+                <path d="M51 111V71a38 38 0 0 1 38-38h81a38 38 0 0 1 38 38v40Zm76 0V71a38 38 0 0 1 38-38M60 101h67M70 111v7h16v-7m90 0v7h16v-7M93 33V17m-4 0h8M55 54h76M82 34Q66 39 66 74v27"/>
+                <path class="luz" d="M150 111V75a16 16 0 0 1 32 0v36M80 66h31v14H80z"/>
+                <circle cx="166" cy="78" r="6"/>
+              </svg>
+              <h3><button type="button">Módulo habitable</button></h3>
+              <p>Antes de salir, la tripulación revisa la presión y el suministro de oxígeno. Una esclusa permite pasar
+                al exterior sin vaciar de aire el resto de la base.</p>
+            </article>
+            <article id="rover">
+              <svg viewBox="0 0 260 140" aria-hidden="true">
+                <path d="M55 58h135l-17 26H78Zm49 0V30h10v28M87 30V17h42v13ZM69 101l39-26 24 26 26-26 36 26M190 58l16 9 15 26-8 6M159 58V38m-9 0h18m-72 7h-21v13"/>
+                <g class="luz">
+                  <circle cx="69" cy="101" r="17"/>
+                  <circle cx="132" cy="101" r="17"/>
+                  <circle cx="194" cy="101" r="17"/>
+                  <path d="M77 67h91M94 23h7m11 0h9"/>
+                </g>
+                <circle cx="69" cy="101" r="6"/>
+                <circle cx="132" cy="101" r="6"/>
+                <circle cx="194" cy="101" r="6"/>
+              </svg>
+              <h3><button type="button">Rover</button></h3>
+              <p>El vehículo se adelanta para localizar pendientes y bloques de roca. Con las imágenes de sus cámaras,
+                el equipo decide por dónde avanzar y dónde tomar muestras.</p>
+            </article>
+            <article id="energia">
+              <svg viewBox="0 0 260 140" aria-hidden="true">
+                <path d="M41 80 74 24h147l-33 56Zm75 0v29l-17 8h61l-19-8V80m-25 29h25M54 85h136l32-54"/>
+                <path class="luz" d="M98 25 66 79m57-54L91 79m56-54-32 54m57-54-32 54m56-54-32 54M64 42h145M53 61h145"/>
+              </svg>
+              <h3><button type="button">Paneles solares</button></h3>
+              <p>Durante el día, las células fotovoltaicas producen electricidad. Si el polvo reduce la luz que reciben,
+                el equipo debe reservar las baterías para mantener el hábitat operativo por la noche.</p>
+            </article>
+          </div>
+          <p id="reto" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="experiencia" class="ancho">
+        <p class="codigo">03 &nbsp; / &nbsp; Realidad aumentada</p>
+        <h2>Experiencia inmersiva</h2>
+        <div class="columnas">
+          <figure>
+            <img src="recursos/imagenes/marcador.jpg"
+              alt="Marcador completo con la colina Santa Cruz y rocas en primer plano"
+              width="2068" height="1172">
+            <figcaption>PIA24546 · NASA/JPL-Caltech/ASU/MSSS</figcaption>
+            <a class="enlace" href="recursos/imagenes/marcador.jpg" target="_blank" rel="noopener">Abrir marcador en otra pestaña ↗</a>
+          </figure>
+          <div>
+            <ol>
+              <li>Abre la foto en otra pantalla o imprímela entera, sin recortarla.</li>
+              <li>En el dispositivo con cámara, inicia la experiencia y acepta el permiso cuando lo solicite el navegador.</li>
+              <li>Encuadra toda la imagen con buena luz. Cuando aparezca la base, muévete despacio sin perder de vista
+                la foto y toca cada elemento para consultar su ficha.</li>
+            </ol>
+            <p class="nota">Para la realidad aumentada necesitas Internet y abrir la página desde localhost o mediante HTTPS. También puedes <a href="#expedicion">girar la maqueta sin cámara</a>.</p>
+            <button id="activar" class="boton" type="button"
+              aria-controls="visor" aria-expanded="false">Iniciar realidad aumentada</button>
+            <noscript>Activa JavaScript para usar la cámara.</noscript>
+          </div>
+        </div>
+
+        <p id="estado" role="status"></p>
+        <!-- El botón de inicio carga la escena de realidad aumentada. -->
+        <iframe id="visor" title="Base de Jezero en realidad aumentada"
+          allow="camera" data-src="recursos/escena1.html" hidden></iframe>
+      </section>
+
+      <section class="ancho memoria" id="proyecto">
+        <h2>Sobre el proyecto</h2>
+        <details>
+          <summary>Finalidad y público</summary>
+          <p>He planteado MARS EXPLORER para estudiantes de secundaria y bachillerato y para visitantes de espacios
+            de divulgación científica. Quería que una misma fotografía sirviera para observar el terreno y, después,
+            para situar una maqueta sobre una mesa. Al rodearla se puede comparar la posición de cada pieza y entender
+            la relación entre energía, refugio y movilidad.</p>
+        </details>
+
+        <details>
+          <summary>Diseño, interacción y registro espacial</summary>
+          <p>He organizado el recorrido en tres apartados enlazados dentro de la página. Los tonos anaranjados
+            proceden del paisaje de Jezero. Los dibujos identifican las funciones de cada elemento y la escena
+            presenta una interpretación simplificada, sin escala real.</p>
+          <p>Dentro del continuo realidad–virtualidad de Milgram y Kishino, la propuesta se sitúa en la realidad
+            aumentada. El usuario observa su entorno en primera persona a través de la cámara. MindAR reconoce la
+            imagen y estima su posición y orientación. Este seguimiento permite registrar la maqueta respecto a la
+            fotografía mientras se detecta el marcador. Al perderlo, la representación deja de estar anclada de forma
+            fiable y se oculta.</p>
+          <p>La escena de A-Frame se carga en un iframe. Una entidad raíz agrupa las primitivas de la base. El
+            cursor y el raycaster detectan qué objeto se ha seleccionado. JavaScript actualiza la ficha
+            correspondiente.</p>
+          <p>Para poder explorar la base en un ordenador sin cámara, he añadido una segunda vista de la maqueta con
+            A-Frame. Las dos vistas comparten las dimensiones y posiciones de las piezas. En la vista sin cámara puedo
+            girar el conjunto con el ratón o el dedo. En realidad aumentada, el punto de vista cambia al mover el
+            dispositivo respecto a la fotografía.</p>
+        </details>
+
+      </section>
+    </main>
+
+    <footer class="ancho">Pablo Ruiz Galán · Realidad virtual · UOC <a href="#inicio">Volver arriba ↑</a></footer>
+  </body>
+</html>
